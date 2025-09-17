@@ -60,6 +60,7 @@ if reuse_annotations_from is not None:
     )
     for file in existing_protein_files:
         cmd = f"cat {file} | grep '>' | tr -d '>' | cut -d ' ' -f 1 >> {accessions_file_name}."
+        subprocess.call(cmd, cwd=download_folder, shell=True)
 
     with open(accessions_file_name, "r") as f:
         old_proteins = f.read().splitlines()
